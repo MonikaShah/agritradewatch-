@@ -176,7 +176,7 @@ class Farmer1(models.Model):
         db_column='userid'          # keeps column name same in DB
     )
     commodity = models.CharField(max_length=100)
-    sellingprice = models.IntegerField(blank=True, null=True)
+    sellingprice = models.DecimalField(max_digits=10, decimal_places=2)
     receipt = models.TextField(blank=True, null=True)
     quantitysold = models.FloatField(blank=True, null=True)
     unit = models.CharField(max_length=20, blank=True, null=True)
