@@ -3,6 +3,9 @@ from django.urls import path
 from syncapp import api_views
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
+from .fodder_api import FodderListingCreateAPIView, FodderOrderAPIView, MahaLocationAPIView
+
+
 
 app_name = 'api'  # <-- add this
 urlpatterns = [
@@ -53,5 +56,13 @@ urlpatterns = [
     
     # Fodder
     path("fodder-listings/",api_views.fodder_listings_api,name="fodder_listings_api"),
+
     
+    
+]
+
+urlpatterns += [
+    path("fodder/listings/add/", FodderListingCreateAPIView.as_view(), name="api-fodder-listing-add"),
+    path("fodder/orders/", FodderOrderAPIView.as_view(), name="api-fodder-orders"),
+    path("fodder/locations/", MahaLocationAPIView.as_view(), name="api-fodder-locations"),
 ]
